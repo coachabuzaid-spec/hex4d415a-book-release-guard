@@ -1,0 +1,2 @@
+# Security
+Do not use the library as an authentication or authorization boundary. Only trust independently verified reviewer identity, history and current artifact digests. Never submit sensitive manuscripts or private review records to public issues. Use private vulnerability reporting if available.
