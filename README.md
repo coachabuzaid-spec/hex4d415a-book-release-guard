@@ -30,3 +30,4 @@ Apache-2.0. See LICENSE and NOTICE.
 ## Commercial roadmap
 
 AI Book Factory: planned USD 199 per workstation, perpetual license for a specified major version. The complete product is not released or offered for purchase. This module is free.
+## 0.2.0-beta.1: audit_pages checks ordered expected IDs, current hashes and recorded review history across a bounded page manifest. Metadata matches do not authenticate reviewers or approve commercial release.

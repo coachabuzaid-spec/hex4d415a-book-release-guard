@@ -40,3 +40,18 @@ def review_matches(record,recipe_hash,artifact_hash,directive_hash):
 def release_ready(history,record,recipe_hash,artifact_hash,directive_hash):
     validate_history(history)
     return tuple(history)==STAGES and review_matches(record,recipe_hash,artifact_hash,directive_hash)
+
+def audit_pages(pages,expected_ids):
+    """Check ordered page identity and current metadata hashes; never authorize release."""
+    require(isinstance(expected_ids,list) and 1<=len(expected_ids)<=1000,"Invalid expected IDs")
+    require(all(isinstance(x,str) and 1<=len(x)<=128 for x in expected_ids),"Invalid ID")
+    require(len(set(expected_ids))==len(expected_ids),"Duplicate expected ID")
+    require(isinstance(pages,list) and len(pages)==len(expected_ids),"Page count mismatch")
+    issues=[]
+    for i,(page,ident) in enumerate(zip(pages,expected_ids)):
+        require(isinstance(page,dict),"Invalid page")
+        if page.get("id")!=ident:issues.append({"index":i,"reason":"identity_or_order"});continue
+        try:ok=release_ready(page.get("history"),page.get("review"),page.get("recipe_sha256"),page.get("artifact_sha256"),page.get("directive_sha256"))
+        except ValueError:ok=False
+        if not ok:issues.append({"index":i,"reason":"history_or_review"})
+    return {"checked":len(pages),"issues":issues,"metadata_matches":not issues,"approved":False}
